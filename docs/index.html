@@ -1,66 +1,111 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Simpul - hub aplikasi FTTH</title>
+<meta name="description" content="Simpul is a signed Windows app that brings FTTH quality-control tools together, starting with Seranta survey QC.">
+<title>Simpul &middot; FTTH QC tools for Windows</title>
 <link rel="icon" href="simpul.png">
 <style>
-:root{--a:#1D6BFF;--b:#5B4BF0;--c:#8A3FE0;--t:#14C8B4;--ink:#0F1730;--mut:#5B6683;--bg:#F4F6FC;--card:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-.hero{background:linear-gradient(120deg,var(--a),var(--b) 55%,var(--c));color:#fff;padding:56px 24px 88px;position:relative;overflow:hidden}
-.hero svg.net{position:absolute;right:-40px;top:-30px;opacity:.18;width:520px}
-.wrap{max-width:980px;margin:0 auto;position:relative}
-.brand{display:flex;align-items:center;gap:14px}.brand img{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.brand b{font-size:34px;letter-spacing:.5px}.brand span{display:block;opacity:.85;font-size:15px}
-h1{font-size:38px;line-height:1.15;margin:34px 0 10px;max-width:640px}.lead{font-size:18px;opacity:.92;max-width:620px}
-.btn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:#fff;color:var(--a);font-weight:700;padding:15px 26px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.btn small{color:var(--mut);font-weight:500}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:-56px}
-.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(15,23,48,.08)}
-.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
-.card h3{margin:14px 0 6px}.card p{margin:0;color:var(--mut);line-height:1.5}
-.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:#EEF1FA;color:var(--mut);margin-left:6px;vertical-align:middle}
-section{padding:40px 0}h2{font-size:24px;margin:0 0 14px}
-ol{line-height:1.8;color:#2A3350;padding-left:20px}
-.sec{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(15,23,48,.06)}
-code{font-family:Consolas,monospace;background:#EEF1FA;padding:2px 6px;border-radius:6px;word-break:break-all}
-.kv{display:grid;grid-template-columns:160px 1fr;gap:8px 14px;font-size:14px}.kv div:nth-child(odd){color:var(--mut)}
-footer{color:var(--mut);font-size:13px;text-align:center;padding:30px}
+:root{--ink:#0E1424;--mut:#5E6880;--line:#E4E8F0;--bg:#FFFFFF;--soft:#F6F8FB;--acc:#3B5BFF;--acc2:#7A45F0;--ok:#0E9F6E}
+@media (prefers-color-scheme:dark){:root{--ink:#E8ECF5;--mut:#98A2B8;--line:#232A3B;--bg:#0B0F1A;--soft:#121827;--acc:#7C93FF;--acc2:#A57BFF;--ok:#34D399}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:17px}
+.logo img{width:30px;height:30px;border-radius:8px}
+nav a{color:var(--mut);font-size:14px;margin-left:20px}
+.hero{padding:56px 0 40px}
+h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:650}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mut);max-width:560px;margin:0}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;font-weight:600;padding:13px 22px;border-radius:12px;box-shadow:0 6px 20px rgba(59,91,255,.25)}
+.btn:hover{text-decoration:none;filter:brightness(1.06)}
+.btn svg{width:18px;height:18px}
+.meta{color:var(--mut);font-size:14px}
+.note{color:var(--mut);font-size:13.5px;margin-top:12px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:600;margin:0 0 14px}
+section{padding:30px 0;border-top:1px solid var(--line)}
+.apps{display:grid;gap:10px}
+.app{display:flex;align-items:baseline;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.app b{min-width:84px}.app p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.pill{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.pill.on{color:var(--ok);border-color:currentColor}
+ol{margin:0;padding-left:20px}ol li{margin:6px 0}
+code{font:13px/1.5 Consolas,"Cascadia Mono",monospace;background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:6px;word-break:break-all}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 16px;font-size:14.5px}
+.kv div:nth-child(odd){color:var(--mut)}
+.plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.plat div{padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:14.5px}
+.plat b{display:block;margin-bottom:2px}.plat span{color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:560px){h1{font-size:34px}.hero{padding:36px 0 28px}nav a:first-child{display:none}.kv{grid-template-columns:1fr}.kv div:nth-child(odd){margin-top:8px}}
 </style>
 </head>
 <body>
-<div class="hero"><div class="wrap">
-<svg class="net" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#fff" stroke-width="2" fill="none"><circle cx="100" cy="100" r="62"/><line x1="100" y1="100" x2="100" y2="38"/><line x1="100" y1="100" x2="154" y2="131"/><line x1="100" y1="100" x2="46" y2="131"/></g><g fill="#fff"><circle cx="100" cy="100" r="16"/><circle cx="100" cy="38" r="10"/><circle cx="154" cy="131" r="10"/><circle cx="46" cy="131" r="10"/></g></svg>
-<div class="brand"><img src="simpul.png" alt=""><div><b>Simpul</b><span>hub aplikasi FTTH</span></div></div>
-<h1>Semua alat QC FTTH dalam satu aplikasi.</h1>
-<div class="lead">Seranta, Tembuku dan Seuntai berjalan langsung di Windows, tanpa QGIS. Hasil tampil di aplikasi, data referensi tersinkron otomatis, setiap pembaruan ditandatangani.</div>
-<a class="btn" href="https://github.com/jetstimo/simpul/releases/download/v1.1.5/Simpul-Pasang-1.1.5.zip" rel="noopener">Unduh Simpul 1.1.5 <small>97 MB &middot; Windows 10/11</small></a>
-</div></div>
 <div class="wrap">
-<div class="cards">
-<div class="card"><div class="ic" style="background:linear-gradient(135deg,#1D6BFF,#3DA5FF)">S</div><h3>Seranta <span class="tag">3.15.23</span></h3><p>Survey QC sekali jalan: KMZ, HPDB wajib identik FINDIM, remarks siap salin. Tarik banyak folder, ZIP atau RAR sekaligus; temuan, peta dan rekap Excel langsung di aplikasi.</p></div>
-<div class="card"><div class="ic" style="background:linear-gradient(135deg,#0EA371,#3DE8BE)">T</div><h3>Tembuku <span class="tag">segera</span></h3><p>Menyusul di Simpul.</p></div>
-<div class="card"><div class="ic" style="background:linear-gradient(135deg,#6A3FD6,#C084FC)">S</div><h3>Seuntai <span class="tag">segera</span></h3><p>Menyusul di Simpul.</p></div>
+<header>
+  <div class="logo"><img src="simpul.png" alt="">Simpul</div>
+  <nav><a href="https://github.com/jetstimo/simpul/releases">Releases</a><a href="https://github.com/jetstimo/simpul">GitHub</a></nav>
+</header>
+
+<div class="hero">
+  <h1>FTTH QC tools,<br><span>in one Windows app.</span></h1>
+  <p class="lead">Check survey packages, HPDB and KMZ files in one pass, read the findings on a map and copy the remarks. No QGIS needed.</p>
+  <div class="dl">
+    <a class="btn" href="https://github.com/jetstimo/simpul/releases/download/v1.1.5/Simpul-Pasang-1.1.5.zip" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download for Windows</a>
+    <span class="meta">Version 1.1.5 &middot; 97 MB &middot; 4 Dec 2026</span>
+  </div>
+  <p class="note">Windows 10 or 11, 64-bit. No administrator rights needed. Updates arrive inside the app.</p>
 </div>
-<section><h2>Cara memasang</h2><ol>
-<li>Unduh <code>Simpul-Pasang-1.1.5.zip</code>, klik kanan &rarr; <b>Extract All</b>.</li>
-<li>Buka folder hasil ekstrak, jalankan <b>PASANG_SIMPUL.bat</b>. Tidak perlu hak admin. Bila Windows menampilkan <i>"Windows protected your PC"</i>, cocokkan dulu SHA-256 di bawah, lalu pilih <b>More info &rarr; Run anyway</b>.</li>
-<li>Pemasang memeriksa tanda tangan seluruh paket. Paket yang diubah orang lain akan ditolak.</li>
-<li>Buka <b>Simpul</b> dari Start Menu atau Desktop. Pembaruan selanjutnya masuk dari menu <b>Pembaruan</b>.</li>
-<li>Data referensi (template HPDB, FINDIM, KMZ funnel) tidak ikut dalam unduhan. Gunakan berkas resmi milik Anda sendiri.</li>
-</ol></section>
-<section><h2>Keamanan</h2><div class="sec kv">
-<div>Penanda tangan</div><div>Joseph Edward Timothy Siahaan</div>
-<div>Sidik kunci</div><div><code>92C4-D078-D1FC-1C5B</code> (Ed25519)</div>
-<div>SHA-256 unduhan</div><div><code>8e68a37a2410a2f37b065ba9e52502acfba4b552740d169a146f439296a05600</code></div>
-<div>Rilis</div><div>1.1.5 &middot; 04-12-2026</div>
-</div>
-<p style="color:var(--mut);font-size:14px">Cocokkan SHA-256 di PowerShell: <code>Get-FileHash .\Simpul-Pasang-1.1.5.zip</code>. Simpul hanya menerima pembaruan yang ditandatangani kunci di atas, memeriksa keutuhan setiap berkas saat dibuka, dan bisa kembali ke versi sebelumnya.</p>
+
+<section>
+  <h2>Apps</h2>
+  <div class="apps">
+    <div class="app"><b>Seranta</b><p>Survey QC: HPDB checked against FINDIM, poles, routes and boundaries, with ready-to-copy remarks and an Excel recap.</p><span class="pill on">v3.15.23</span></div>
+    <div class="app"><b>Tembuku</b><p>Coming to Simpul.</p><span class="pill">Soon</span></div>
+    <div class="app"><b>Seuntai</b><p>Coming to Simpul.</p><span class="pill">Soon</span></div>
+  </div>
 </section>
+
+<section>
+  <h2>Install</h2>
+  <ol>
+    <li>Download <code>Simpul-Pasang-1.1.5.zip</code>, then right-click it and choose <b>Extract All</b>.</li>
+    <li>Run <b>PASANG_SIMPUL.bat</b> from the extracted folder. If Windows shows <i>&ldquo;Windows protected your PC&rdquo;</i>, check the SHA-256 below first, then choose <b>More info &rsaquo; Run anyway</b>.</li>
+    <li>Open <b>Simpul</b> from the Start menu. New versions appear under <b>Updates</b>.</li>
+  </ol>
+  <p class="note">Reference data (HPDB template, FINDIM, funnel KMZ) is not included. Add your own official files in the app&rsquo;s Data library.</p>
+</section>
+
+<section>
+  <h2>Verify</h2>
+  <div class="kv">
+    <div>SHA-256</div><div><code>8e68a37a2410a2f37b065ba9e52502acfba4b552740d169a146f439296a05600</code></div>
+    <div>Signing key</div><div><code>92C4-D078-D1FC-1C5B</code> &middot; Ed25519</div>
+    <div>Check it</div><div><code>Get-FileHash .\Simpul-Pasang-1.1.5.zip</code> in PowerShell</div>
+  </div>
+  <p class="note">The installer and every update are verified against this key. Modified packages are refused, and the previous version is kept so you can roll back.</p>
+</section>
+
+<section>
+  <h2>Platforms</h2>
+  <div class="plat">
+    <div><b>Windows 10 / 11</b><span>Supported, 64-bit</span></div>
+    <div><b>macOS &amp; Linux</b><span>Not supported yet. Seranta is also available as a QGIS plugin, and QGIS runs on macOS.</span></div>
+  </div>
+</section>
+
+<footer>
+  <span>Simpul 1.1.5 &middot; signed by Joseph Edward Timothy Siahaan</span>
+  <a href="https://github.com/jetstimo/simpul/releases/tag/v1.1.5">Release notes</a>
+</footer>
 </div>
-<footer>Simpul &middot; Seranta</footer>
 </body>
 </html>
