@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Simpul - hub aplikasi FTTH</title>
+<link rel="icon" href="simpul.png">
+<style>
+:root{--a:#1D6BFF;--b:#5B4BF0;--c:#8A3FE0;--t:#14C8B4;--ink:#0F1730;--mut:#5B6683;--bg:#F4F6FC;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.hero{background:linear-gradient(120deg,var(--a),var(--b) 55%,var(--c));color:#fff;padding:56px 24px 88px;position:relative;overflow:hidden}
+.hero svg.net{position:absolute;right:-40px;top:-30px;opacity:.18;width:520px}
+.wrap{max-width:980px;margin:0 auto;position:relative}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.brand b{font-size:34px;letter-spacing:.5px}.brand span{display:block;opacity:.85;font-size:15px}
+h1{font-size:38px;line-height:1.15;margin:34px 0 10px;max-width:640px}.lead{font-size:18px;opacity:.92;max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:#fff;color:var(--a);font-weight:700;padding:15px 26px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.btn small{color:var(--mut);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:-56px}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(15,23,48,.08)}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.card h3{margin:14px 0 6px}.card p{margin:0;color:var(--mut);line-height:1.5}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:#EEF1FA;color:var(--mut);margin-left:6px;vertical-align:middle}
+section{padding:40px 0}h2{font-size:24px;margin:0 0 14px}
+ol{line-height:1.8;color:#2A3350;padding-left:20px}
+.sec{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(15,23,48,.06)}
+code{font-family:Consolas,monospace;background:#EEF1FA;padding:2px 6px;border-radius:6px;word-break:break-all}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:8px 14px;font-size:14px}.kv div:nth-child(odd){color:var(--mut)}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<svg class="net" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#fff" stroke-width="2" fill="none"><circle cx="100" cy="100" r="62"/><line x1="100" y1="100" x2="100" y2="38"/><line x1="100" y1="100" x2="154" y2="131"/><line x1="100" y1="100" x2="46" y2="131"/></g><g fill="#fff"><circle cx="100" cy="100" r="16"/><circle cx="100" cy="38" r="10"/><circle cx="154" cy="131" r="10"/><circle cx="46" cy="131" r="10"/></g></svg>
+<div class="brand"><img src="simpul.png" alt=""><div><b>Simpul</b><span>hub aplikasi FTTH</span></div></div>
+<h1>Semua alat QC FTTH dalam satu aplikasi.</h1>
+<div class="lead">Seranta, Tembuku dan Seuntai berjalan langsung di Windows, tanpa QGIS. Hasil tampil di aplikasi, data referensi tersinkron otomatis, setiap pembaruan ditandatangani.</div>
+<a class="btn" href="https://github.com/jetstimo/simpul/releases/download/v1.1.2/Simpul-Pasang-1.1.2.zip" rel="noopener">Unduh Simpul 1.1.2 <small>97 MB &middot; Windows 10/11</small></a>
+</div></div>
+<div class="wrap">
+<div class="cards">
+<div class="card"><div class="ic" style="background:linear-gradient(135deg,#1D6BFF,#3DA5FF)">S</div><h3>Seranta <span class="tag">3.15.20</span></h3><p>Survey QC sekali jalan: KMZ, HPDB wajib identik FINDIM, remarks siap salin. Tarik banyak folder, ZIP atau RAR sekaligus; temuan, peta dan rekap Excel langsung di aplikasi.</p></div>
+<div class="card"><div class="ic" style="background:linear-gradient(135deg,#0EA371,#3DE8BE)">T</div><h3>Tembuku <span class="tag">segera</span></h3><p>Menyusul di Simpul.</p></div>
+<div class="card"><div class="ic" style="background:linear-gradient(135deg,#6A3FD6,#C084FC)">S</div><h3>Seuntai <span class="tag">segera</span></h3><p>Menyusul di Simpul.</p></div>
+</div>
+<section><h2>Cara memasang</h2><ol>
+<li>Unduh <code>Simpul-Pasang-1.1.2.zip</code>, klik kanan &rarr; <b>Extract All</b>.</li>
+<li>Buka folder hasil ekstrak, jalankan <b>PASANG_SIMPUL.bat</b>. Tidak perlu hak admin. Bila Windows menampilkan <i>"Windows protected your PC"</i>, cocokkan dulu SHA-256 di bawah, lalu pilih <b>More info &rarr; Run anyway</b>.</li>
+<li>Pemasang memeriksa tanda tangan seluruh paket. Paket yang diubah orang lain akan ditolak.</li>
+<li>Buka <b>Simpul</b> dari Start Menu atau Desktop. Pembaruan selanjutnya masuk dari menu <b>Pembaruan</b>.</li>
+<li>Data referensi (template HPDB, FINDIM, KMZ funnel) tidak ikut dalam unduhan. Gunakan berkas resmi milik Anda sendiri.</li>
+</ol></section>
+<section><h2>Keamanan</h2><div class="sec kv">
+<div>Penanda tangan</div><div>Joseph Edward Timothy Siahaan</div>
+<div>Sidik kunci</div><div><code>92C4-D078-D1FC-1C5B</code> (Ed25519)</div>
+<div>SHA-256 unduhan</div><div><code>61b78ee2eb72f84b1ea1e1d4b905f4ac13d390cf808dc7416738d1e40e6720af</code></div>
+<div>Rilis</div><div>1.1.2 &middot; 04-12-2026</div>
+</div>
+<p style="color:var(--mut);font-size:14px">Cocokkan SHA-256 di PowerShell: <code>Get-FileHash .\Simpul-Pasang-1.1.2.zip</code>. Simpul hanya menerima pembaruan yang ditandatangani kunci di atas, memeriksa keutuhan setiap berkas saat dibuka, dan bisa kembali ke versi sebelumnya.</p>
+</section>
+</div>
+<footer>Simpul &middot; Seranta</footer>
+</body>
+</html>
