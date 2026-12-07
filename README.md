@@ -1,6 +1,6 @@
 # Simpul
 
-FTTH QC tools in one Windows app (Seranta, with Tembuku and Seuntai to follow).
+FTTH Design Suite: FTTH design tools in one Windows app (Seranta, with Tembuku and Seuntai to follow).
 
 **Download:** https://jetstimo.github.io/simpul/
 
